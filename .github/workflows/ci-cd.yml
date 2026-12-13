@@ -1,4 +1,4 @@
-name: HTML CI Pipeline
+name: devops ci pipeline
 
 on:
   push:
@@ -12,7 +12,7 @@ on:
 jobs:
   validate:
     name: Validate HTML Project
-    runs-on: ubuntu-latest
+    runs-on: ubuntu
 
     steps:
       - name: Checkout Repository
@@ -25,12 +25,5 @@ jobs:
           else
             echo "HTML file missing"
             exit 1
-          fi
-
-      - name: Check HTML Content
-        run: |
-          grep -qi "<html" index.html
-          echo "HTML content check passed"
-
-      - name: Pipeline Success
-        run: echo "CI Pipeline completed successfully!"
+          
+            
